@@ -1,0 +1,27 @@
+name: Build Ghostdebug ASI
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Configure CMake (Win32 x86)
+        run: cmake -B build -A Win32
+
+      - name: Build Ghostdebug.asi
+        run: cmake --build build --config Release
+
+      - name: Upload Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Ghostdebug-ASI
+          path: build/Release/Ghostdebug.asi
+          
